@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>عرعر | التوأم الرقمي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M6 31 22 39 38 31M6 24 22 32 38 24M9 18 22 25 35 18 22 11 9 18Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 15V8l7-4 7 4v7M22 4v8" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><strong>عرعر</strong><span>ARAR DIGITAL TWIN</span></div></div>
+    <div class="header-line"></div>
+    <span class="header-caption">منصة التوأم الرقمي الحضري</span>
+    <div class="header-end"><span class="status-dot"></span> بيانات محلية</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow"><span></span> استكشاف المدينة</div><h1>المحاكي الحضري</h1><p>خريطة عرعر التفاعلية · استكشف الطرق والمباني وشغّل محاكاة الحركة.</p></div>
+      <div class="city-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div>عرعر <small>المملكة العربية السعودية</small></div></div>
+    </section>
+    <div class="workspace">
+      <section class="map-panel" id="mapPanel" aria-label="خريطة عرعر التفاعلية">
+        <canvas id="map" tabindex="0" aria-label="الخريطة، اسحب للتحريك واستخدم عجلة الفأرة للتكبير"></canvas>
+        <canvas id="actors" aria-hidden="true"></canvas>
+        <div class="map-top">
+          <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="ابحث عن طريق أو معلم..." autocomplete="off"><div id="results" hidden></div></div>
+          <button id="mode" class="map-button mode" title="تغيير منظور الخريطة">◫ <span>ثلاثي الأبعاد</span></button>
+        </div>
+        <div class="map-controls" dir="ltr">
+          <button id="zoomIn" title="تكبير" aria-label="تكبير">+</button><button id="zoomOut" title="تصغير" aria-label="تصغير">−</button>
+          <button id="reset" title="إعادة توسيط الخريطة" aria-label="إعادة التوسيط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
+          <button id="fit" title="عرض كامل نطاق البيانات" aria-label="عرض كامل نطاق البيانات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+        </div>
+        <button id="compass" class="compass" title="إعادة اتجاه الشمال"><span>ش</span><svg viewBox="0 0 24 28"><path d="M12 1 22 25 12 20 2 25Z" fill="#f2c879"/><path d="M12 1v19l10 5Z" fill="#a67839"/></svg></button>
+        <div class="map-bottom"><div class="scale"><i id="scaleLine"></i><span id="scaleText"></span></div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a></div>
+        <div id="mapHint" class="map-hint">اسحب للتحريك · مرّر للتكبير</div>
+      </section>
+      <aside class="sidebar">
+        <section class="card layers">
+          <div class="card-heading"><div class="section-icon">▱</div><div><h2>طبقات الخريطة</h2><p>تحكم في العناصر المعروضة</p></div></div>
+          <div class="layer-list">
+            <label><span class="layer-name"><i class="swatch roads"></i> شبكة الطرق</span><input type="checkbox" id="layerRoads" checked><b class="switch"></b></label>
+            <label><span class="layer-name"><i class="swatch buildings"></i> المباني</span><input type="checkbox" id="layerBuildings" checked><b class="switch"></b></label>
+            <label><span class="layer-name"><i class="swatch areas"></i> استخدامات الأراضي</span><input type="checkbox" id="layerAreas" checked><b class="switch"></b></label>
+            <label><span class="layer-name"><i class="swatch labels"></i> أسماء المعالم</span><input type="checkbox" id="layerLabels" checked><b class="switch"></b></label>
+          </div>
+        </section>
+        <section class="card simulation">
+          <div class="card-heading"><div class="section-icon play-icon">▷</div><div><h2>محاكاة الحركة</h2><p>مركبة على شبكة الطرق</p></div></div>
+          <div class="sim-state"><span class="status-dot muted" id="simDot"></span><span id="simState">متوقفة</span></div>
+          <button class="primary" id="play"><span id="playIcon">▶</span> <span id="playText">تشغيل المحاكاة</span></button>
+          <div class="speed-label"><span>سرعة المركبة</span><strong id="speedValue">40 كم/س</strong></div>
+          <input id="speed" type="range" min="10" max="120" step="5" value="40" aria-label="سرعة المركبة">
+          <label class="follow"><input id="follow" type="checkbox" checked> تتبع المركبة على الخريطة</label>
+          <p class="sim-help">انقر على طريق لتحديد نقطة انطلاق المركبة.</p>
+        </section>
+      </aside>
+    </div>
+    <section class="stats" aria-label="إحصاءات البيانات">
+      <div><span class="stat-icon">⌁</span><div><small>مقاطع الطرق</small><strong id="roadCount">—</strong></div></div>
+      <div><span class="stat-icon">▥</span><div><small>المباني المسجلة</small><strong id="buildingCount">—</strong></div></div>
+      <div><span class="stat-icon">◇</span><div><small>مناطق استخدام الأراضي</small><strong id="areaCount">—</strong></div></div>
+      <div><span class="stat-icon">◉</span><div><small>مصدر الخريطة</small><strong class="source">OpenStreetMap</strong></div></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

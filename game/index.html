@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرعر | عالم ثلاثي الأبعاد</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:linear-gradient(#86b3d1,#d6e3e8 70%,#e2cfaa);font-family:Tahoma,Arial,sans-serif;color:#fff}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;pointer-events:none;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.top,.bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.panel{background:#172e30d9;border:1px solid #e5d5aa55;border-radius:14px;box-shadow:0 5px 18px #10222444;backdrop-filter:blur(8px)}
+.brand{padding:12px 16px;display:flex;align-items:center;gap:11px}
+.logo{width:40px;height:40px;display:grid;place-items:center;border:1px solid #d6b674;border-radius:10px;color:#f0d494;font-size:24px}
+strong{display:block;font-size:17px}.sub{font-size:10px;color:#c9d6cc;letter-spacing:1px;direction:ltr}
+.mini{padding:8px;width:160px;text-align:center}#mini{width:142px;height:112px;border-radius:8px;display:block;background:#243e3d}.coord{font:11px Arial;margin-top:6px;color:#e9ddbb;direction:ltr}
+.controls{padding:11px 14px;font-size:12px;line-height:2;color:#e6e6d9;max-width:440px}
+kbd{font:700 11px Arial;background:#e8e1ca;color:#243c3b;border-radius:4px;padding:3px 6px;direction:ltr;display:inline-block;margin:0 2px}
+.actions{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+button{font:inherit;cursor:pointer;color:inherit;background:#203b3c;border:1px solid #b6b6a477;border-radius:9px;padding:9px 12px}
+button:hover{background:#345957}
+#welcome{position:fixed;inset:0;display:grid;place-items:center;background:#16292a55;z-index:2}
+.welcome-box{width:min(420px,90vw);padding:25px;text-align:center;background:#172f31ed;border:1px solid #d8bc805e;border-radius:20px;box-shadow:0 12px 55px #13292a77}
+.welcome-box h1{font-size:27px;margin:8px 0}.welcome-box p{font-size:14px;line-height:1.8;color:#d7dfd5}
+.gold{background:#e5c27c;color:#233735;font-weight:bold;border:0;width:100%;padding:13px;margin-top:9px}
+.gold:hover{background:#f2d394}
+#load{font-size:12px;color:#d5d9c9}#mapView{position:fixed;inset:0;background:#172d30ed;z-index:3;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+#overview{width:min(88vw,1000px);height:min(68vh,680px);background:#294345;border:1px solid #85958a;border-radius:12px;cursor:crosshair}
+.maphead{display:flex;align-items:center;gap:20px}.maphead span{font-size:13px;color:#d0dbcf}
+#touch{display:none;position:fixed;bottom:85px;left:20px;gap:4px;z-index:1;direction:ltr}
+#touch button{width:43px;height:43px;touch-action:none;padding:0}
+@media(pointer:coarse){#touch{display:flex}.controls{display:none}.hud{padding:10px}.mini{width:105px}#mini{width:87px;height:70px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div class="hud">
+ <div class="top"><div class="brand panel"><div class="logo">◇</div><div><strong>عالم عرعر</strong><div class="sub">ARAR · 3D WORLD</div></div></div>
+ <div class="mini panel"><canvas id="mini" width="284" height="224"></canvas><div id="coord" class="coord">X 0 · Y 0</div></div></div>
+ <div class="bottom"><div class="actions"><button id="mapBtn">الخريطة M</button><button id="reset">عودة للبداية</button><button id="full">ملء الشاشة</button></div>
+ <div class="controls panel"><kbd>W A S D</kbd> حركة · <kbd>Shift</kbd> ركض · <kbd>Space</kbd> قفز<br>اسحب الفأرة لتدوير الكاميرا · <kbd>M</kbd> انتقال عبر الخريطة</div></div>
+</div>
+<div id="welcome"><div class="welcome-box"><div class="sub" style="text-align:center;color:#e9ca89">ARAR DIGITAL TWIN</div><h1>استكشف عرعر</h1><p>تحرك بشخصيتك داخل المدينة ثلاثية الأبعاد. افتح الخريطة للانتقال إلى أي موقع في العالم.</p><div id="load">جارٍ تحميل العالم…</div><button id="start" class="gold" disabled>ابدأ اللعب</button></div></div>
+<div id="mapView"><div class="maphead"><strong>خريطة العالم</strong><span>انقر للانتقال إلى الموقع</span><button id="closeMap">إغلاق</button></div><canvas id="overview"></canvas></div>
+<div id="touch"><button data-key="KeyA">◀</button><button data-key="KeyW">▲</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button><button data-key="Space">↑</button></div>
+<script id="sceneData" type="application/json">__SCENE__</script>
+<script>__GAME__</script>
+</body></html>

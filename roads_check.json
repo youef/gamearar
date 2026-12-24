@@ -1,0 +1,14 @@
+{
+ "drivable_ways": 4299,
+ "junctions": {
+  "JOIN": 250,
+  "T_3WAY": 6325,
+  "CROSS_4WAY": 1380,
+  "MULTI": 15
+ },
+ "gaps_fixed": 4,
+ "components_before": 4,
+ "components_after": 4,
+ "dead_ends": 367,
+ "largest_network_share": 0.997
+}

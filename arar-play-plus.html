@@ -25,7 +25,7 @@ frame.addEventListener('load',()=>{
     const script=doc.createElement('script');
     script.id='upgrade-loader';
     script.src=new URL('./game-enhancements.js',frame.contentWindow.location.href).href;
-    script.onload=()=>{const weather=doc.createElement('script');weather.src=new URL('./game-weather.js',frame.contentWindow.location.href).href;weather.onload=()=>document.getElementById('loading').classList.add('done');weather.onerror=()=>{document.getElementById('loading').textContent='تم تحميل اللعبة، لكن تعذر تحميل نظام الطقس.'};doc.body.appendChild(weather)};
+    script.onload=()=>{const weather=doc.createElement('script');weather.src=new URL('./game-weather.js',frame.contentWindow.location.href).href;weather.onload=()=>{const traffic=doc.createElement('script');traffic.src=new URL('./game-traffic.js',frame.contentWindow.location.href).href;traffic.onload=()=>document.getElementById('loading').classList.add('done');traffic.onerror=()=>{document.getElementById('loading').textContent='تم تحميل اللعبة والطقس، لكن تعذر تحميل حركة المرور.'};doc.body.appendChild(traffic)};weather.onerror=()=>{document.getElementById('loading').textContent='تم تحميل اللعبة، لكن تعذر تحميل نظام الطقس.'};doc.body.appendChild(weather)};
     script.onerror=()=>{document.getElementById('loading').textContent='تعذر تحميل الإضافات. يمكنك تجربة الصفحة الأصلية.'};
     doc.body.appendChild(script);
   }catch(e){

@@ -20,8 +20,8 @@ function intersection(a,b,c,d){
  return [x1+t*(x2-x1),y1+t*(y2-y1)];
 }
 function build(){
- if(ready||!window.scene||!window.actorGroup||!window.gl)return false;
- const origin=window.spawn||[0,0],raw=scene.roads||[];
+ if(ready||!scene||!actorGroup||!gl)return false;
+ const origin=spawn||[0,0],raw=scene.roads||[];
  const all=raw.map(([width,level,points],i)=>({width,level,points,length:routeLength(points),i})).filter(r=>r.width>=5&&r.length>220&&r.points.length>1);
  if(!all.length)return false;
  all.sort((a,b)=>Math.hypot(a.points[0][0]-origin[0],a.points[0][1]-origin[1])-Math.hypot(b.points[0][0]-origin[0],b.points[0][1]-origin[1]));
@@ -50,8 +50,7 @@ function build(){
  return true;
 }
 function cubeAt(x,y,z,scale,angle,color){
- const {gl,actorGroup,model,drawGroup}=window;
- gl.uniform3fv(window.actorTint,color);
+ gl.uniform3fv(actorTint,color);
  drawGroup(actorGroup,new Float32Array(model([x,y,z],scale,angle||0)),1);
 }
 function local(car,x,y,z){
@@ -93,7 +92,6 @@ function trafficFrame(){
   car.x=p.x+nx*car.lane;car.y=p.y+ny*car.lane;car.z=roadFloor(car.x,car.y,Infinity)+.07;
   car.angle=Math.atan2(p.dy,p.dx);
  }
- const {gl,actorGroup,model,drawGroup}=window;
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
  for(const s of signals)drawSignal(s,signals.indexOf(s));
  for(const car of cars)drawCar(car);

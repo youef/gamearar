@@ -2,7 +2,7 @@
 (()=>{'use strict';
 if(window.__ararTrafficInstalled)return;window.__ararTrafficInstalled=true;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-let cars=[],signals=[],ready=false,last=performance.now(),phase=0,baseRender=null;
+let cars=[],signals=[],markings=[],ready=false,last=performance.now(),phase=0,baseRender=null;
 const colors=[[.82,.12,.08],[.08,.28,.68],[.88,.78,.52],[.12,.42,.30],[.78,.78,.76],[.12,.13,.15],[.65,.24,.10]];
 const len2=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 function routeLength(p){let n=0;for(let i=1;i<p.length;i++)n+=len2(p[i-1],p[i]);return n}
@@ -46,6 +46,9 @@ function build(){
   }
  }
  signals=candidates.slice(0,8).map((s,i)=>({...s,offset:s.offset*(i%2?1:-1)}));
+ markings=[];
+ for(const route of chosen){const step=Math.max(28,Math.min(42,route.width*3));for(let d=step/2;d<route.length;d+=step){const p=pointAt(route,d);if(p)markings.push(model([p.x,p.y,roadFloor(p.x,p.y,Infinity)+.10],[6,.13,.035],Math.atan2(p.dy,p.dx)));}}
+ for(const s of signals){for(let i=-2;i<=2;i++){const x=s.x+Math.cos(s.yaw)*i*1.8,y=s.y+Math.sin(s.yaw)*i*1.8;markings.push(model([x,y,roadFloor(x,y,Infinity)+.12],[1.05,Math.max(4,s.offset*2.4),.045],s.yaw+Math.PI/2));}}
  ready=true;
  return true;
 }
@@ -96,7 +99,8 @@ function trafficFrame(){
   car.angle=Math.atan2(p.dy,p.dx);
  }
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
- for(const s of signals)drawSignal(s,signals.indexOf(s));
+ if(markings.length){gl.uniform3fv(actorTint,[.88,.86,.75]);drawGroup(actorGroup,new Float32Array(markings.flatMap(m=>Array.from(m))),markings.length)}
+ for(let i=0;i<signals.length;i++)drawSignal(signals[i],i);
  for(const car of cars)drawCar(car);
 }
 function attach(){

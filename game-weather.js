@@ -3,7 +3,7 @@
 'use strict';
 if(window.__ararWeatherInstalled)return;window.__ararWeatherInstalled=true;
 const doc=document,style=doc.createElement('style');
-style.textContent=\`
+style.textContent=`
 #arar-weather-sky{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;--night:0;--warm:0;--fog:0;--rain:0}
 #arar-weather-sky .aw-grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,24,58,calc(.48 * var(--night))) 0%,rgba(255,139,65,calc(.24 * var(--warm))) 48%,rgba(15,31,48,calc(.24 * var(--night))) 100%);mix-blend-mode:screen;opacity:.9;transition:background 2s}
 #arar-weather-sky .aw-haze{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,202,140,.12),transparent 35%,rgba(205,219,220,.2));backdrop-filter:blur(calc(var(--fog) * 2.8px));opacity:var(--fog);transition:opacity 2s}
@@ -34,7 +34,7 @@ style.textContent=\`
 #arar-weather-panel.min{width:auto;padding:9px}
 #arar-weather-panel.min .aw-content{display:none}
 @media(max-width:600px){#arar-weather-panel{top:auto;bottom:12px;left:10px;width:min(300px,calc(100vw - 20px));padding:10px}#arar-weather-panel .aw-grid button{padding:7px 3px;font-size:12px}}
-\`;
+`;
 doc.head.appendChild(style);
 const sky=doc.createElement('div');sky.id='arar-weather-sky';sky.innerHTML='<div class="aw-grade"></div><div class="aw-haze"></div><div class="aw-sun"></div><div class="aw-moon"></div><div class="aw-clouds"><i class="aw-cloud" style="--y:12%;--speed:105s;--delay:-35s"></i><i class="aw-cloud" style="--y:28%;--speed:145s;--delay:-90s"></i><i class="aw-cloud dark" style="--y:7%;--speed:125s;--delay:-60s"></i><i class="aw-cloud" style="--y:43%;--speed:170s;--delay:-120s"></i></div><canvas id="arar-weather-rain"></canvas><div id="arar-weather-lightning"></div>';
 doc.body.appendChild(sky);

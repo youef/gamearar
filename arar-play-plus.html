@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142d2d">
+<title>عالم عرعر المطوّر | Arar Digital Twin</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#142d2d;font-family:Tahoma,Arial,sans-serif}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#142d2d}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#142d2d;color:#f0d69c;z-index:2;font-size:14px;transition:opacity .35s}
+#loading.done{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="loading">جارٍ تجهيز النسخة المطوّرة من عالم عرعر…</div>
+<iframe id="game" src="./arar-play.html" title="لعبة عالم عرعر ثلاثية الأبعاد" allow="fullscreen; gamepad"></iframe>
+<script>
+const frame=document.getElementById('game');
+frame.addEventListener('load',()=>{
+  try{
+    const doc=frame.contentDocument;
+    if(!doc||doc.getElementById('upgrade-loader'))return;
+    const script=doc.createElement('script');
+    script.id='upgrade-loader';
+    script.src=new URL('./game-enhancements.js',frame.contentWindow.location.href).href;
+    script.onload=()=>document.getElementById('loading').classList.add('done');
+    script.onerror=()=>{document.getElementById('loading').textContent='تعذر تحميل الإضافات. يمكنك تجربة الصفحة الأصلية.'};
+    doc.body.appendChild(script);
+  }catch(e){
+    document.getElementById('loading').textContent='تعذر تهيئة النسخة المطوّرة: '+e.message;
+  }
+});
+</script>
+</body>
+</html>

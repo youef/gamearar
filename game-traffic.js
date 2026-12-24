@@ -31,7 +31,7 @@ function build(){
  const count=Math.min(12,Math.max(6,chosen.length));
  for(let i=0;i<count;i++){
   const route=chosen[i%chosen.length],lane=(i%2?1:-1)*Math.min(1.8,route.width*.22);
-  cars.push({route,d:(route.length/count)*(i+Math.floor(i/2)*.7),speed:5.5+(i%4)*1.4,lane,color:colors[i%colors.length],blink:i%3===0});
+  cars.push({route,d:(route.length/count)*(i+Math.floor(i/2)*.7),speed:5.5+(i%4)*1.4,lane,color:colors[i%colors.length],reverse:i%2===1,blink:i%3===0});
  }
  signals=[];
  const candidates=[];
@@ -86,8 +86,11 @@ function trafficFrame(){
  if(!ready)return;
  const now=performance.now(),dt=Math.min(.06,(now-last)/1000);last=now;phase=(phase+dt)%12;
  for(const car of cars){
-  car.d+=car.speed*dt;
-  const p=pointAt(car.route,car.d);if(!p)continue;
+  const ahead=pointAt(car.route,car.reverse?car.route.length-car.d-12:car.d+12);
+  const stop=signals.some((s,i)=>{const near=ahead&&Math.hypot(ahead.x-s.x,ahead.y-s.y)<18;const red=((phase+i*2.4)%12)<5.1;return near&&red});
+  car.d+=car.speed*dt*(stop?.08:1);
+  const p=pointAt(car.route,car.reverse?car.route.length-car.d:car.d);if(!p)continue;
+  if(car.reverse){p.dx=-p.dx;p.dy=-p.dy}
   const nx=-p.dy,ny=p.dx;
   car.x=p.x+nx*car.lane;car.y=p.y+ny*car.lane;car.z=roadFloor(car.x,car.y,Infinity)+.07;
   car.angle=Math.atan2(p.dy,p.dx);
